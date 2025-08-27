@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('posts', function (Blueprint $table) {
-            $table->text('small_desc')->default('samll description for post to optimization seo');
+            $table->text('small_desc')->nullable();
         });
     }
 

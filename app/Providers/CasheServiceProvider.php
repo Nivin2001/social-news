@@ -21,6 +21,10 @@ class CasheServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        if (app()->runningInConsole()) {
+    return;
+}
+
 
         //  read more posts
         if(!Cache::has('read_more_posts')){

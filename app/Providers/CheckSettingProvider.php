@@ -22,6 +22,10 @@ class CheckSettingProvider extends ServiceProvider
      */
     public function boot(): void
     {
+           // إذا شغال في Console (مثل migrate أو key:generate) نوقف تنفيذ الكود
+    if (app()->runningInConsole()) {
+        return;
+    }
         $getSetting = Setting::firstOr(function(){
             return Setting::create([
                 'site_name'=>'news',

@@ -16,12 +16,16 @@ class AuthServiceProvider extends ServiceProvider
     protected $policies = [
         //
     ];
- 
+
     /**
      * Register any authentication / authorization services.
      */
     public function boot(): void
     {
+        if (app()->runningInConsole()) {
+    return;
+}
+
         $this->registerPolicies();
 
         foreach(config('authorization.permessions') as $config_permession=>$value){

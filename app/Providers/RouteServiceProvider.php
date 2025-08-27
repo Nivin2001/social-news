@@ -25,6 +25,10 @@ class RouteServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        if (app()->runningInConsole()) {
+    return;
+}
+
 
         $this->configureRateLimiter();
 

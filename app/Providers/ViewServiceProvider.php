@@ -23,6 +23,10 @@ class ViewServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        if (app()->runningInConsole()) {
+    return;
+}
+
         // share related sites
         $relatedSites = RelatedNewsSite::select('name', 'url')->get();
         $categories = Category::active()->select('id','slug', 'name')->get();
